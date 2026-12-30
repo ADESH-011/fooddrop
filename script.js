@@ -1061,6 +1061,13 @@
             scrollToMenu();
         }
     });
+    const searchSubmitBtn = document.getElementById('search-submit-btn');
+    if (searchSubmitBtn) {
+        searchSubmitBtn.addEventListener('click', () => {
+            suggestionsBox.classList.remove('active');
+            scrollToMenu();
+        });
+    }
     searchClear.addEventListener('click', () => {
         searchInput.value = '';
         state.query = '';

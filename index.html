@@ -19,7 +19,7 @@
     <meta name="twitter:description" content="Explore 51 curated dishes, customize add-ons, save favorites, toggle FoodDrop Gold, and track live orders.">
     <meta name="twitter:image" content="https://adesh-011.github.io/fooddrop/assets/dishes/hero-indian-feast.jpg">
 
-    <link rel="stylesheet" href="Style.css?v=9">
+    <link rel="stylesheet" href="Style.css?v=10">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
@@ -165,26 +165,18 @@
                                 <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
                             </svg>
                         </button>
+                        <button type="button" class="search-submit-btn" id="search-submit-btn" aria-label="Search menu">Search</button>
                         <div class="search-suggestions" id="search-suggestions" role="listbox" aria-label="Search suggestions"></div>
                     </div>
                 </div>
 
-                <div class="hero-tags" aria-label="Quick cuisine filters">
-                    <button type="button" class="tag active" data-cuisine="All">All</button>
+                <div class="hero-tags" aria-label="Popular cuisines">
                     <button type="button" class="tag" data-cuisine="Indian">Indian</button>
-                    <button type="button" class="tag" data-cuisine="Mughlai">Mughlai</button>
-                    <button type="button" class="tag" data-cuisine="South Indian">South Indian</button>
                     <button type="button" class="tag" data-cuisine="Biryani">Biryani</button>
                     <button type="button" class="tag" data-cuisine="Street Food">Street Food</button>
-                    <button type="button" class="tag" data-cuisine="Indo-Chinese">Indo-Chinese</button>
-                    <button type="button" class="tag" data-cuisine="Thai & Asian">Thai &amp; Asian</button>
-                    <button type="button" class="tag" data-cuisine="Italian">Italian</button>
-                    <button type="button" class="tag" data-cuisine="Mexican">Mexican</button>
                     <button type="button" class="tag" data-cuisine="Pizza">Pizza</button>
-                    <button type="button" class="tag" data-cuisine="Burger">Burger</button>
-                    <button type="button" class="tag" data-cuisine="Sushi">Sushi</button>
-                    <button type="button" class="tag" data-cuisine="Dessert">Dessert</button>
                     <button type="button" class="tag" data-cuisine="Chai & Coffee">Chai &amp; Coffee</button>
+                    <button type="button" class="tag tag-all" data-cuisine="All">All 14 &rarr;</button>
                 </div>
             </div>
             <div class="scroll-indicator" id="scroll-indicator" aria-hidden="true">
@@ -786,6 +778,6 @@
     <!-- Toast Notification -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="script.js?v=7"></script>
+    <script src="script.js?v=8"></script>
 </body>
 </html>
