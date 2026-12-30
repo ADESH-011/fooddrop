@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adesh-011.github.io/fooddrop/sitemap.xml

@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodDrop — Discover &amp; Order Great Food</title>
+    <meta name="description" content="Order curated dishes from top restaurants across India. Unlock free delivery and exclusive savings with FoodDrop Gold.">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230a0a0a' stroke='%23d4a84b' stroke-width='2'/%3E%3Cpath d='M20 7C20 7 28 15 28 21a8 8 0 0 1-16 0c0-6 8-14 8-14Z' fill='%23e23744'/%3E%3Ccircle cx='20' cy='12.5' r='1.8' fill='%23fff'/%3E%3Cpath d='M16 22.5c.6 1.8 2.1 2.7 4 2.7s3.4-.9 4-2.7' stroke='%23fff' stroke-width='1.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+
+    <!-- OpenGraph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="FoodDrop — Discover &amp; Order Great Food">
+    <meta property="og:description" content="Explore curated dishes, filter by veg or cuisine, toggle FoodDrop Gold, and order straight from a live interactive cart.">
+    <meta property="og:image" content="https://adesh-011.github.io/fooddrop/assets/dishes/hero-indian-feast.jpg">
+    <link rel="canonical" href="https://adesh-011.github.io/fooddrop/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FoodDrop — Discover &amp; Order Great Food">
+    <meta name="twitter:description" content="Explore 51 curated dishes, customize add-ons, save favorites, toggle FoodDrop Gold, and track live orders.">
+    <meta name="twitter:image" content="https://adesh-011.github.io/fooddrop/assets/dishes/hero-indian-feast.jpg">
+
+    <link rel="stylesheet" href="Style.css?v=8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Minimal Preloader -->
+    <div id="preloader" aria-hidden="true">
+        <div class="loader-ring">
+            <div class="loader-inner"></div>
+        </div>
+        <p class="loader-text">FoodDrop</p>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="header-inner">
+            <div class="header-left">
+                <a href="#hero" class="logo" aria-label="FoodDrop Home">
+                    <span class="logo-mark" aria-hidden="true">
+                        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+                            <defs>
+                                <linearGradient id="fd-grad-hdr" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#e23744"/>
+                                    <stop offset="60%" stop-color="#ff5252"/>
+                                    <stop offset="100%" stop-color="#d4a84b"/>
+                                </linearGradient>
+                                <linearGradient id="fd-gold-hdr" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#f5d78e"/>
+                                    <stop offset="50%" stop-color="#d4a84b"/>
+                                    <stop offset="100%" stop-color="#b8922e"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="20" cy="20" r="18" stroke="url(#fd-gold-hdr)" stroke-width="1.5" stroke-dasharray="80 10" fill="rgba(20, 20, 20, 0.78)"/>
+                            <path d="M20 7 C20 7 28 15 28 21 C28 25.418 24.418 29 20 29 C15.582 29 12 25.418 12 21 C12 15 20 7 20 7 Z" fill="url(#fd-grad-hdr)"/>
+                            <circle cx="20" cy="12" r="1.8" fill="#ffffff" opacity="0.9"/>
+                            <path d="M16 22 C16.5 24 18 25 20 25 C22 25 23.5 24 24 22" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.88"/>
+                            <path d="M10 33 C14 35 26 35 30 33" stroke="url(#fd-gold-hdr)" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span class="logo-text">
+                        <span class="logo-food">Food</span><span class="logo-drop">Drop</span>
+                        <span class="logo-dot" aria-hidden="true"></span>
+                    </span>
+                </a>
+
+                <!-- City Picker -->
+                <div class="city-picker" id="city-picker">
+                    <button type="button" class="city-btn" id="city-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select delivery city">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <span id="city-label">Delhi NCR</span>
+                        <svg class="chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                    <ul class="city-menu" id="city-menu" role="listbox" aria-label="Cities">
+                        <li><button type="button" class="city-option active" data-city="Delhi NCR" role="option" aria-selected="true"><span>Delhi NCR</span><small>Standard ETA</small></button></li>
+                        <li><button type="button" class="city-option" data-city="Mumbai" role="option" aria-selected="false"><span>Mumbai</span><small>+3 min peak</small></button></li>
+                        <li><button type="button" class="city-option" data-city="Bengaluru" role="option" aria-selected="false"><span>Bengaluru</span><small>−2 min express</small></button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <nav id="nav" aria-label="Primary navigation">
+                <ul>
+                    <li class="mobile-city-row">
+                        <span class="mobile-city-label">Delivery city</span>
+                        <div class="mobile-city-pills">
+                            <button type="button" class="mobile-city-btn active" data-city="Delhi NCR">Delhi NCR</button>
+                            <button type="button" class="mobile-city-btn" data-city="Mumbai">Mumbai</button>
+                            <button type="button" class="mobile-city-btn" data-city="Bengaluru">Bengaluru</button>
+                        </div>
+                    </li>
+                    <li><a href="#menu">Explore</a></li>
+                    <li><a href="#gold">Gold</a></li>
+                    <li><a href="#stats">About</a></li>
+                    <li id="auth-nav-login"><a href="login.html" class="nav-btn login-btn">Log in</a></li>
+                    <li id="auth-nav-signup"><a href="login.html?mode=signup" class="nav-btn signup-btn">Sign up</a></li>
+                    <li id="auth-nav-user" class="user-menu-wrap" hidden>
+                        <button type="button" class="nav-btn user-pill" id="user-menu-btn" aria-haspopup="menu" aria-expanded="false">
+                            <span class="user-avatar" id="user-avatar">A</span>
+                            <span id="user-name-label">Account</span>
+                            <svg class="chevron-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </button>
+                        <div class="user-dropdown" id="user-dropdown" role="menu">
+                            <div class="user-dropdown-head">
+                                <strong id="user-dropdown-name">Guest</strong>
+                                <span id="user-dropdown-email"></span>
+                                <small id="user-dropdown-remember">Remembered</small>
+                            </div>
+                            <a href="login.html" class="user-dropdown-item" role="menuitem">Account &amp; Switch</a>
+                            <button type="button" class="user-dropdown-item danger" id="user-signout-btn" role="menuitem">Sign out</button>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="cart-toggle-btn" id="cart-toggle-btn" aria-label="Open cart" aria-controls="cart-drawer" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                        <path d="M3 6h18"/>
+                        <path d="M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                    <span class="cart-label">Cart</span>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </button>
+                <button type="button" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="hero-overlay"></div>
+            <img src="assets/dishes/hero-indian-feast.jpg" alt="Curated spread of Indian dishes served on dark stoneware" class="hero-bg" id="hero-bg-img">
+            <div class="hero-content">
+                <p class="hero-eyebrow" id="hero-eyebrow">Curated dining, delivered hot</p>
+                <h1 class="hero-title">
+                    <span class="hero-line hero-line-1">Discover</span>
+                    <span class="hero-line hero-line-2">the best food</span>
+                    <span class="hero-line hero-line-3">&amp; drinks</span>
+                </h1>
+                <p class="hero-subtitle">Handpicked kitchens across your city, from wood-fired pizza to late-night biryani.</p>
+
+                <div class="search-container">
+                    <div class="search-box" id="search-box">
+                        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.3-4.3"/>
+                        </svg>
+                        <input type="text" id="search-input" placeholder="Search dishes or restaurants..." autocomplete="off" aria-label="Search dishes or restaurants">
+                        <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                            </svg>
+                        </button>
+                        <div class="search-suggestions" id="search-suggestions" role="listbox" aria-label="Search suggestions"></div>
+                    </div>
+                </div>
+
+                <div class="hero-tags" aria-label="Quick cuisine filters">
+                    <button type="button" class="tag active" data-cuisine="All">All</button>
+                    <button type="button" class="tag" data-cuisine="Indian">Indian</button>
+                    <button type="button" class="tag" data-cuisine="Mughlai">Mughlai</button>
+                    <button type="button" class="tag" data-cuisine="South Indian">South Indian</button>
+                    <button type="button" class="tag" data-cuisine="Biryani">Biryani</button>
+                    <button type="button" class="tag" data-cuisine="Street Food">Street Food</button>
+                    <button type="button" class="tag" data-cuisine="Indo-Chinese">Indo-Chinese</button>
+                    <button type="button" class="tag" data-cuisine="Thai & Asian">Thai &amp; Asian</button>
+                    <button type="button" class="tag" data-cuisine="Italian">Italian</button>
+                    <button type="button" class="tag" data-cuisine="Mexican">Mexican</button>
+                    <button type="button" class="tag" data-cuisine="Pizza">Pizza</button>
+                    <button type="button" class="tag" data-cuisine="Burger">Burger</button>
+                    <button type="button" class="tag" data-cuisine="Sushi">Sushi</button>
+                    <button type="button" class="tag" data-cuisine="Dessert">Dessert</button>
+                    <button type="button" class="tag" data-cuisine="Chai & Coffee">Chai &amp; Coffee</button>
+                </div>
+            </div>
+            <div class="scroll-indicator" id="scroll-indicator" aria-hidden="true">
+                <span>Scroll</span>
+                <div class="scroll-arrow"></div>
+            </div>
+        </section>
+
+        <!-- Menu / Explore Section -->
+        <section id="menu">
+            <div class="section-inner">
+                <h2 class="section-title" data-animate="fade-up">What&rsquo;s on your mind?</h2>
+                <p class="section-desc" data-animate="fade-up">Tap a spotlight cuisine or browse the live menu below to build your order.</p>
+
+                <!-- Spotlight Cuisines -->
+                <div class="cuisine-carousel" id="cuisine-carousel">
+                    <div class="cuisine-card" role="button" tabindex="0" data-cuisine="Burger" data-animate="fade-up" data-delay="0" aria-label="Filter burgers">
+                        <div class="cuisine-img-wrap">
+                            <img src="assets/dishes/spotlight-burger.jpg" alt="Gourmet stacked burger" loading="lazy">
+                            <div class="cuisine-overlay">
+                                <span class="cuisine-rating">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                    4.6
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cuisine-info">
+                            <h3>Burgers</h3>
+                            <p>Smashed patties &amp; toasted brioche</p>
+                            <span class="cuisine-time" data-base-eta="25">25–30 min</span>
+                        </div>
+                    </div>
+
+                    <div class="cuisine-card" role="button" tabindex="0" data-cuisine="Pizza" data-animate="fade-up" data-delay="80" aria-label="Filter pizza">
+                        <div class="cuisine-img-wrap">
+                            <img src="assets/dishes/spotlight-pizza.jpg" alt="Wood-fired artisan pizza" loading="lazy">
+                            <div class="cuisine-overlay">
+                                <span class="cuisine-rating">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                    4.7
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cuisine-info">
+                            <h3>Pizza</h3>
+                            <p>Blistered crusts &amp; San Marzano sauce</p>
+                            <span class="cuisine-time" data-base-eta="22">22–28 min</span>
+                        </div>
+                    </div>
+
+                    <div class="cuisine-card" role="button" tabindex="0" data-cuisine="Sushi" data-animate="fade-up" data-delay="160" aria-label="Filter sushi">
+                        <div class="cuisine-img-wrap">
+                            <img src="assets/dishes/spotlight-sushi.jpg" alt="Fresh sushi platter" loading="lazy">
+                            <div class="cuisine-overlay">
+                                <span class="cuisine-rating">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                    4.8
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cuisine-info">
+                            <h3>Sushi</h3>
+                            <p>Chilled nigiri &amp; crispy maki rolls</p>
+                            <span class="cuisine-time" data-base-eta="30">30–38 min</span>
+                        </div>
+                    </div>
+
+                    <div class="cuisine-card" role="button" tabindex="0" data-cuisine="Indian" data-animate="fade-up" data-delay="240" aria-label="Filter Indian classics">
+                        <div class="cuisine-img-wrap">
+                            <img src="assets/dishes/spotlight-indian.jpg" alt="Slow-cooked Indian biryani and curry" loading="lazy">
+                            <div class="cuisine-overlay">
+                                <span class="cuisine-rating">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                    4.9
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cuisine-info">
+                            <h3>Indian &amp; Biryani</h3>
+                            <p>Slow-cooked dum handis &amp; curries</p>
+                            <span class="cuisine-time" data-base-eta="32">32–42 min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Menu Toolbar -->
+                <div class="menu-toolbar" id="menu-toolbar">
+                    <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter dishes by cuisine">
+                        <button type="button" class="filter-pill active" data-cuisine="All" role="tab" aria-selected="true">All</button>
+                        <button type="button" class="filter-pill" data-cuisine="Favorites" role="tab" aria-selected="false" id="favorites-pill">Favorites</button>
+                        <button type="button" class="filter-pill" data-cuisine="Indian" role="tab" aria-selected="false">Indian</button>
+                        <button type="button" class="filter-pill" data-cuisine="Mughlai" role="tab" aria-selected="false">Mughlai</button>
+                        <button type="button" class="filter-pill" data-cuisine="South Indian" role="tab" aria-selected="false">South Indian</button>
+                        <button type="button" class="filter-pill" data-cuisine="Biryani" role="tab" aria-selected="false">Biryani</button>
+                        <button type="button" class="filter-pill" data-cuisine="Street Food" role="tab" aria-selected="false">Street Food</button>
+                        <button type="button" class="filter-pill" data-cuisine="Indo-Chinese" role="tab" aria-selected="false">Indo-Chinese</button>
+                        <button type="button" class="filter-pill" data-cuisine="Thai & Asian" role="tab" aria-selected="false">Thai &amp; Asian</button>
+                        <button type="button" class="filter-pill" data-cuisine="Italian" role="tab" aria-selected="false">Italian</button>
+                        <button type="button" class="filter-pill" data-cuisine="Mexican" role="tab" aria-selected="false">Mexican</button>
+                        <button type="button" class="filter-pill" data-cuisine="Pizza" role="tab" aria-selected="false">Pizza</button>
+                        <button type="button" class="filter-pill" data-cuisine="Burger" role="tab" aria-selected="false">Burger</button>
+                        <button type="button" class="filter-pill" data-cuisine="Sushi" role="tab" aria-selected="false">Sushi</button>
+                        <button type="button" class="filter-pill" data-cuisine="Dessert" role="tab" aria-selected="false">Dessert</button>
+                        <button type="button" class="filter-pill" data-cuisine="Chai & Coffee" role="tab" aria-selected="false">Chai &amp; Coffee</button>
+                    </div>
+
+                    <div class="toolbar-controls">
+                        <button type="button" class="veg-toggle" id="veg-toggle" aria-pressed="false">
+                            <span class="veg-dot-icon" aria-hidden="true"></span>
+                            <span>Veg only</span>
+                        </button>
+
+                        <label class="sort-wrap" for="sort-select">
+                            <span class="sr-only">Sort dishes</span>
+                            <select id="sort-select" class="sort-select">
+                                <option value="recommended">Sort: Recommended</option>
+                                <option value="rating">Top Rated</option>
+                                <option value="eta">Fastest Delivery</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                            </select>
+                        </label>
+
+                        <button type="button" class="clear-filters-btn" id="clear-filters-btn" hidden>Clear</button>
+                    </div>
+                </div>
+
+                <div class="results-meta">
+                    <p id="results-count" aria-live="polite">Showing 51 dishes in Delhi NCR</p>
+                    <p class="promo-hint">Tip: Apply <strong>GOLD30</strong> in cart for 30% off (up to &#8377;150).</p>
+                </div>
+
+                <!-- Dynamic Dish Grid -->
+                <div class="dish-grid" id="dish-grid"></div>
+            </div>
+        </section>
+
+        <!-- Gold Membership Section -->
+        <section id="gold">
+            <div class="gold-sparkles" aria-hidden="true"></div>
+            <div class="section-inner">
+                <p class="gold-brand">FoodDrop</p>
+                <h2 class="gold-title">GOLD</h2>
+                <p class="gold-subtitle">Free delivery and member-only savings on every order.</p>
+                <div class="gold-status-pill" id="gold-status-pill" hidden>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Active on your account — delivery fees waived</span>
+                </div>
+                <div class="gold-divider"></div>
+                <h3 class="gold-benefits-title">Gold Benefits</h3>
+                <div class="benefits-grid">
+                    <div class="benefit-card" data-animate="fade-up" data-benefit="Free Delivery">
+                        <span class="benefit-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="18.5" cy="17.5" r="3.5"/>
+                                <circle cx="5.5" cy="17.5" r="3.5"/>
+                                <circle cx="15" cy="5" r="1"/>
+                                <path d="M12 17.5V14l-3-3 4-3 2 3h2"/>
+                            </svg>
+                        </span>
+                        <h4>Free Delivery</h4>
+                        <p>At partner kitchens within 7 km, applied right in your cart.</p>
+                    </div>
+                    <div class="benefit-card" data-animate="fade-up" data-benefit="Up to 30% Off">
+                        <span class="benefit-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="19" y1="5" x2="5" y2="19"/>
+                                <circle cx="6.5" cy="6.5" r="2.5"/>
+                                <circle cx="17.5" cy="17.5" r="2.5"/>
+                            </svg>
+                        </span>
+                        <h4>Up to 30% Off</h4>
+                        <p>Use code <strong>GOLD30</strong> at checkout across 20,000+ restaurants.</p>
+                    </div>
+                    <div class="benefit-card" data-animate="fade-up" data-benefit="Priority Dispatch">
+                        <span class="benefit-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                            </svg>
+                        </span>
+                        <h4>Priority Dispatch</h4>
+                        <p>Dedicated riders during peak dinner and weekend hours.</p>
+                    </div>
+                    <div class="benefit-card" data-animate="fade-up" data-benefit="Weekly Exclusives">
+                        <span class="benefit-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 12 20 22 4 22 4 12"/>
+                                <rect x="2" y="7" width="20" height="5" rx="1"/>
+                                <line x1="12" y1="22" x2="12" y2="7"/>
+                                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7Z"/>
+                                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/>
+                            </svg>
+                        </span>
+                        <h4>Weekly Exclusives</h4>
+                        <p>Early access to tasting menus and chef-curated drops.</p>
+                    </div>
+                </div>
+                <button type="button" class="gold-cta" id="gold-cta" aria-pressed="false">
+                    <span id="gold-cta-label">Activate FoodDrop Gold</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Stats / About Section -->
+        <section id="stats">
+            <div class="section-inner">
+                <h2 class="section-title" data-animate="fade-up">Better food for more people</h2>
+                <p class="section-desc" data-animate="fade-up">Built for speed, freshness, and honest pricing across neighborhoods nationwide.</p>
+                <div class="stats-grid">
+                    <div class="stat-card" data-animate="fade-up">
+                        <span class="stat-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"/>
+                                <path d="m3 9 2.45-4.9A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.8 1.1L21 9"/>
+                                <path d="M12 3v6"/>
+                            </svg>
+                        </span>
+                        <div class="stat-value-row">
+                            <span class="stat-number" data-count="300000">0</span><span class="stat-plus">+</span>
+                        </div>
+                        <span class="stat-label">partner restaurants</span>
+                    </div>
+                    <div class="stat-card" data-animate="fade-up">
+                        <span class="stat-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </span>
+                        <div class="stat-value-row">
+                            <span class="stat-number" data-count="800">0</span><span class="stat-plus">+</span>
+                        </div>
+                        <span class="stat-label">cities served</span>
+                    </div>
+                    <div class="stat-card" data-animate="fade-up">
+                        <span class="stat-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m7.5 4.27 9 5.15"/>
+                                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                                <path d="m3.3 7 8.7 5 8.7-5"/>
+                                <path d="M12 22V12"/>
+                            </svg>
+                        </span>
+                        <div class="stat-value-row">
+                            <span class="stat-number" data-count="3">0</span><span class="stat-plus"> billion+</span>
+                        </div>
+                        <span class="stat-label">orders delivered</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- App Download Section -->
+        <section id="app">
+            <div class="section-inner">
+                <div class="app-content" data-animate="fade-up">
+                    <h2 class="app-title">Get the FoodDrop App</h2>
+                    <p class="app-desc">Track your rider live, save favourite kitchens, and reorder in one tap. Enter your 10-digit Indian mobile number for a demo SMS preview.</p>
+                    <form class="app-input-group" id="app-link-form" novalidate>
+                        <div class="app-input-wrap">
+                            <span class="phone-prefix">+91</span>
+                            <input type="tel" inputmode="numeric" maxlength="14" placeholder="Enter 10-digit mobile number" id="phone-input" aria-label="10-digit Indian mobile number">
+                        </div>
+                        <button type="submit" class="app-send-btn" id="app-send-btn">
+                            <span>Send Link</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </form>
+                    <p class="app-feedback" id="app-feedback" role="status" aria-live="polite"></p>
+                    <div class="app-stores">
+                        <button type="button" class="store-btn" id="google-play-btn">
+                            <svg class="store-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92Zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635Zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491ZM5.864 2.658 16.8 8.99l-2.302 2.302-8.634-8.634Z"/>
+                            </svg>
+                            <div class="store-text">
+                                <small>GET IT ON</small>
+                                <strong>Google Play</strong>
+                            </div>
+                        </button>
+                        <button type="button" class="store-btn" id="app-store-btn">
+                            <svg class="store-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43Zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45Z"/>
+                            </svg>
+                            <div class="store-text">
+                                <small>Download on the</small>
+                                <strong>App Store</strong>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#hero" class="logo" aria-label="FoodDrop Home">
+                        <span class="logo-mark" aria-hidden="true">
+                            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+                                <defs>
+                                    <linearGradient id="fd-grad-foot" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#e23744"/>
+                                        <stop offset="60%" stop-color="#ff5252"/>
+                                        <stop offset="100%" stop-color="#d4a84b"/>
+                                    </linearGradient>
+                                    <linearGradient id="fd-gold-foot" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#f5d78e"/>
+                                        <stop offset="50%" stop-color="#d4a84b"/>
+                                        <stop offset="100%" stop-color="#b8922e"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="20" cy="20" r="18" stroke="url(#fd-gold-foot)" stroke-width="1.5" stroke-dasharray="80 10" fill="rgba(20, 20, 20, 0.78)"/>
+                                <path d="M20 7 C20 7 28 15 28 21 C28 25.418 24.418 29 20 29 C15.582 29 12 25.418 12 21 C12 15 20 7 20 7 Z" fill="url(#fd-grad-foot)"/>
+                                <circle cx="20" cy="12" r="1.8" fill="#ffffff" opacity="0.9"/>
+                                <path d="M16 22 C16.5 24 18 25 20 25 C22 25 23.5 24 24 22" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.88"/>
+                                <path d="M10 33 C14 35 26 35 30 33" stroke="url(#fd-gold-foot)" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <span class="logo-text">
+                            <span class="logo-food">Food</span><span class="logo-drop">Drop</span>
+                            <span class="logo-dot" aria-hidden="true"></span>
+                        </span>
+                    </a>
+                    <p class="footer-tagline">Better food for more people.</p>
+                </div>
+
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>About</h4>
+                        <ul>
+                            <li><button type="button" class="footer-link-btn" data-info="who">Who We Are</button></li>
+                            <li><button type="button" class="footer-link-btn" data-info="blog">Journal</button></li>
+                            <li><button type="button" class="footer-link-btn" data-info="partner">Partner With Us</button></li>
+                            <li><button type="button" class="footer-link-btn" data-info="careers">Careers</button></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>For You</h4>
+                        <ul>
+                            <li><button type="button" class="footer-link-btn" data-info="privacy">Privacy Policy</button></li>
+                            <li><button type="button" class="footer-link-btn" data-info="terms">Terms of Use</button></li>
+                            <li><button type="button" class="footer-link-btn" data-info="security">Security</button></li>
+                            <li><a href="#menu">Browse Menu</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><button type="button" class="footer-link-btn" data-info="add-restaurant">Add Restaurant</button></li>
+                            <li><a href="#gold">FoodDrop Gold</a></li>
+                            <li><button type="button" class="footer-link-btn" data-info="help">Help &amp; Support</button></li>
+                            <li><a href="#app">Get the App</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-creator">
+                <span class="creator-credit">Built by <strong>ADESH SRIVASTAVA</strong></span>
+                <div class="creator-badges">
+                    <a class="profile-badge badge-linkedin" href="https://www.linkedin.com/in/adesh-srivastava-706278411?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                        </svg>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a class="profile-badge badge-github" href="https://github.com/ADESH-011" target="_blank" rel="noopener noreferrer">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.55v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                        </svg>
+                        <span>ADESH-011</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Copyright &copy; 2026 FoodDrop. Portfolio project built for educational purposes. Orders and accounts run locally in your browser.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer Scrim -->
+    <div class="drawer-scrim" id="cart-scrim" hidden></div>
+
+    <!-- Slide-Over Cart Drawer -->
+    <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+        <div class="cart-header">
+            <div>
+                <h2 id="cart-title">Your Order</h2>
+                <p class="cart-subtitle">Delivering to <span id="cart-city-label">Delhi NCR</span></p>
+            </div>
+            <button type="button" class="icon-close-btn" id="cart-close-btn" aria-label="Close cart">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="cart-body" id="cart-body">
+            <!-- Empty state -->
+            <div class="cart-empty-state" id="cart-empty-state">
+                <span class="empty-bag-icon" aria-hidden="true">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                        <path d="M3 6h18"/>
+                        <path d="M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                </span>
+                <h3>Your bag is empty</h3>
+                <p>Add dishes from the Explore menu to see live pricing, Gold delivery savings, and checkout.</p>
+                <button type="button" class="primary-btn" id="cart-browse-btn">Browse Dishes</button>
+            </div>
+
+            <!-- Filled items -->
+            <div id="cart-filled-state" hidden>
+                <ul class="cart-items-list" id="cart-items-list"></ul>
+
+                <div class="delivery-nudge" id="delivery-nudge">
+                    <p id="delivery-nudge-text">Add &#8377;599 for free delivery, or activate FoodDrop Gold.</p>
+                    <div class="nudge-track" id="nudge-track">
+                        <div class="nudge-fill" id="nudge-fill"></div>
+                    </div>
+                </div>
+
+                <div class="cart-gold-box">
+                    <div class="cart-gold-copy">
+                        <strong>FoodDrop Gold</strong>
+                        <small>Waive &#8377;49 delivery fee on this order</small>
+                    </div>
+                    <button type="button" class="switch-btn" id="cart-gold-toggle" role="switch" aria-checked="false" aria-label="Toggle FoodDrop Gold free delivery">
+                        <span class="switch-thumb"></span>
+                    </button>
+                </div>
+
+                <div class="promo-box">
+                    <input type="text" id="promo-input" placeholder="Promo code (try GOLD30)" autocomplete="off" aria-label="Promo code">
+                    <button type="button" id="promo-apply-btn">Apply</button>
+                </div>
+                <p class="promo-feedback" id="promo-feedback" role="status" aria-live="polite"></p>
+
+                <div class="bill-summary">
+                    <div class="bill-row"><span>Item total</span><span id="bill-subtotal">&#8377;0</span></div>
+                    <div class="bill-row"><span>Delivery fee</span><span id="bill-delivery">&#8377;49</span></div>
+                    <div class="bill-row bill-discount" id="bill-discount-row" hidden><span>Promo (GOLD30)</span><span id="bill-discount">&minus;&#8377;0</span></div>
+                    <div class="bill-row"><span>Taxes &amp; charges (5%)</span><span id="bill-tax">&#8377;0</span></div>
+                    <div class="bill-row bill-total"><span>To pay</span><span id="bill-total">&#8377;0</span></div>
+                </div>
+            </div>
+
+            <!-- Live 4-Step Order Tracker -->
+            <div class="cart-receipt" id="cart-receipt" hidden>
+                <span class="receipt-check" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                </span>
+                <h3 id="tracker-headline">Order confirmed</h3>
+                <p class="receipt-id">Order ID: <strong id="receipt-id">FD-00000</strong></p>
+                <p class="receipt-summary" id="receipt-summary"></p>
+
+                <ol class="order-tracker" id="order-tracker" aria-label="Order tracking progress">
+                    <li class="tracker-step active" data-step="0">
+                        <span class="tracker-dot"></span>
+                        <div><strong>Order Confirmed</strong><small>Kitchen received your ticket</small></div>
+                    </li>
+                    <li class="tracker-step" data-step="1">
+                        <span class="tracker-dot"></span>
+                        <div><strong>Kitchen Preparing</strong><small>Chefs are cooking your dishes fresh</small></div>
+                    </li>
+                    <li class="tracker-step" data-step="2">
+                        <span class="tracker-dot"></span>
+                        <div><strong>Rider Picked Up</strong><small>On the way to your location</small></div>
+                    </li>
+                    <li class="tracker-step" data-step="3">
+                        <span class="tracker-dot"></span>
+                        <div><strong>Delivered</strong><small>Enjoy your meal</small></div>
+                    </li>
+                </ol>
+
+                <p class="receipt-note">Demo order saved locally to your Account Order History. No payment was charged.</p>
+                <div class="tracker-actions">
+                    <button type="button" class="secondary-btn full-btn" id="tracker-advance-btn">Advance tracker step</button>
+                    <button type="button" class="primary-btn full-btn" id="receipt-done-btn">Continue Browsing</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-footer" id="cart-footer" hidden>
+            <div class="payment-selector" role="radiogroup" aria-label="Select payment method">
+                <span class="payment-label">Payment (demo)</span>
+                <div class="payment-pills">
+                    <button type="button" class="payment-pill active" data-payment="UPI" role="radio" aria-checked="true">UPI</button>
+                    <button type="button" class="payment-pill" data-payment="Card" role="radio" aria-checked="false">Card</button>
+                    <button type="button" class="payment-pill" data-payment="Cash on Delivery" role="radio" aria-checked="false">COD</button>
+                </div>
+            </div>
+            <button type="button" class="place-order-btn" id="place-order-btn">
+                <span>Place Demo Order</span>
+                <span id="place-order-total">&#8377;0</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Dish Quick-View & Add-ons Modal -->
+    <div class="modal-backdrop" id="dish-modal" hidden>
+        <div class="modal-card dish-modal-card" role="dialog" aria-modal="true" aria-labelledby="dish-modal-title">
+            <button type="button" class="icon-close-btn modal-close dish-modal-close" id="dish-modal-close" aria-label="Close dish details">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                </svg>
+            </button>
+            <div class="dish-modal-media">
+                <img id="dish-modal-img" src="" alt="">
+                <div class="dish-modal-media-badges">
+                    <span class="dish-cuisine-badge" id="dish-modal-cuisine">Indian</span>
+                    <span class="spice-badge" id="dish-modal-spice">Medium</span>
+                </div>
+            </div>
+            <div class="dish-modal-body">
+                <div class="dish-modal-head">
+                    <div class="dish-title-wrap">
+                        <span class="diet-mark" id="dish-modal-diet"></span>
+                        <h2 id="dish-modal-title">Dish Name</h2>
+                    </div>
+                    <button type="button" class="fav-btn fav-btn-inline" id="dish-modal-fav" aria-pressed="false" aria-label="Save to favorites">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                        </svg>
+                    </button>
+                </div>
+                <p class="dish-modal-meta" id="dish-modal-meta">Restaurant &middot; 25 min &middot; 4.9</p>
+                <p class="dish-modal-desc" id="dish-modal-desc"></p>
+
+                <div class="addon-section" id="dish-size-section" hidden>
+                    <h3>Portion Size</h3>
+                    <div class="addon-list" id="dish-size-list"></div>
+                </div>
+
+                <div class="addon-section">
+                    <h3>Add-ons &amp; Extras</h3>
+                    <div class="addon-list" id="dish-addon-list"></div>
+                </div>
+
+                <div class="dish-modal-footer">
+                    <div class="qty-stepper modal-stepper">
+                        <button type="button" id="dish-modal-minus" aria-label="Decrease quantity">&minus;</button>
+                        <span id="dish-modal-qty">1</span>
+                        <button type="button" id="dish-modal-plus" aria-label="Increase quantity">+</button>
+                    </div>
+                    <button type="button" class="primary-btn modal-add-btn" id="dish-modal-add">
+                        <span>Add to Cart</span>
+                        <span id="dish-modal-total">&#8377;0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Mobile Cart Bar -->
+    <button type="button" class="mobile-cart-bar" id="mobile-cart-bar" hidden aria-label="View cart">
+        <div class="mobile-cart-info">
+            <strong id="mobile-cart-count">0 items</strong>
+            <span id="mobile-cart-total">&#8377;0</span>
+        </div>
+        <span class="mobile-cart-cta">View Cart &rarr;</span>
+    </button>
+
+    <!-- Reusable Info Modal -->
+    <div class="modal-backdrop" id="info-modal" hidden>
+        <div class="modal-card modal-card-sm" role="dialog" aria-modal="true" aria-labelledby="info-title">
+            <button type="button" class="icon-close-btn modal-close" id="info-close-btn" aria-label="Close dialog">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                </svg>
+            </button>
+            <h2 id="info-title">Information</h2>
+            <p class="info-body" id="info-body"></p>
+            <button type="button" class="primary-btn full-btn" id="info-action-btn">Got it</button>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button type="button" id="back-to-top" aria-label="Scroll to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js?v=7"></script>
+</body>
+</html>
